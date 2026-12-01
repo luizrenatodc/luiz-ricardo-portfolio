@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luiz Ricardo · Tecnologia e IA</title>
+<meta name="description" content="Luiz Ricardo: Analista e Desenvolvedor de Tecnologia e IA. Power BI, Microsoft Fabric, automação de processos, sistemas e agentes de IA. Catanduva – SP.">
+<meta property="og:title" content="Luiz Ricardo · Analista e Desenvolvedor de Tecnologia e IA">
+<meta property="og:description" content="Dados, automação, sistemas e agentes de IA, com vivência real no agronegócio.">
+<meta property="og:image" content="projetos/torre-cct/capa.jpg">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c6ff3d'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial' font-weight='900' font-size='14' fill='%2307080d'%3ELR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07080d;--ink2:#0d0f17;--ink3:#131622;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --snow:#eef1f7;--fog:#8d94aa;--lime:#c6ff3d;--violet:#9d8bff;--red:#ff6b6b;
+  --pad:clamp(16px,4vw,48px);--max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--snow);font-family:Manrope,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lime);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:'JetBrains Mono',monospace}
+.kick{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--lime)}
+.disp{font-family:Unbounded,sans-serif;letter-spacing:-.035em;line-height:.95}
+
+/* fundo: pontos + luz que segue o mouse */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.glow{position:fixed;z-index:-1;pointer-events:none;width:640px;height:640px;border-radius:50%;left:0;top:0;
+  background:radial-gradient(circle,rgba(198,255,61,.10),transparent 62%);transform:translate(-50%,-50%);transition:opacity .4s}
+@media (hover:none){.glow{display:none}}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.sol{background:rgba(7,8,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800}
+.marca i{width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-style:normal;font-family:Unbounded;font-size:13px;font-weight:800}
+.links{display:flex;gap:30px;font-size:14px;font-weight:600;color:var(--fog)}
+.links a:hover{color:var(--snow)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;font-weight:800;font-size:15px;transition:transform .25s,background .25s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime:hover{background:#d6ff6e}
+.btn.out{border:1px solid var(--line2);color:var(--snow)}
+.btn.out:hover{border-color:var(--snow)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.menu{display:none;background:none;border:1px solid var(--line2);color:var(--snow);width:44px;height:44px;border-radius:12px;font-size:18px;cursor:pointer}
+@media (max-width:860px){
+  .links,.nav .btn{display:none}
+  .menu{display:grid;place-items:center}
+  header.aberto{background:rgba(7,8,13,.96)}
+  header.aberto .links{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;padding:12px var(--pad) 26px;gap:0;background:rgba(7,8,13,.96);border-bottom:1px solid var(--line)}
+  header.aberto .links a{padding:14px 0;font-size:18px;color:var(--snow);border-bottom:1px solid var(--line)}
+}
+
+/* hero */
+.hero{min-height:100svh;padding:120px 0 60px;display:flex;align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:99px;border:1px solid var(--line2);font-size:13px;font-weight:700;color:var(--snow);background:rgba(255,255,255,.03)}
+.status b{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(198,255,61,.6);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(198,255,61,0)}100%{box-shadow:0 0 0 0 rgba(198,255,61,0)}}
+h1.nome{font-family:Unbounded;font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.84;margin-top:26px;font-size:clamp(52px,8.6vw,128px)}
+h1.nome span{display:block}
+h1.nome .r{color:var(--lime)}
+.papel{margin-top:26px;font-family:Unbounded;font-weight:700;font-size:clamp(19px,2.3vw,28px);letter-spacing:-.02em;line-height:1.2}
+.papel em{font-style:normal;color:var(--violet)}
+.rot{display:inline-block;min-width:1ch;color:var(--lime);border-right:2px solid var(--lime);padding-right:4px;animation:cursor 1s steps(1) infinite}
+@keyframes cursor{50%{border-color:transparent}}
+.lead{margin-top:18px;max-width:560px;font-size:clamp(16px,1.5vw,18px);color:#b7bdcf}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.foto{position:relative;justify-self:end;width:min(100%,440px);aspect-ratio:4/5}
+.foto .moldura{position:absolute;inset:0;border-radius:32px;overflow:hidden;border:1px solid var(--line2);background:#111}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:saturate(.9) contrast(1.05)}
+.foto .moldura:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,8,13,.85))}
+.foto .canto{position:absolute;width:70px;height:70px;border:3px solid var(--lime)}
+.foto .c1{left:-14px;top:-14px;border-right:0;border-bottom:0;border-radius:22px 0 0 0}
+.foto .c2{right:-14px;bottom:-14px;border-left:0;border-top:0;border-radius:0 0 22px 0;border-color:var(--violet)}
+.tag-flut{position:absolute;padding:12px 16px;border-radius:16px;background:rgba(13,15,23,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);font-size:13px;font-weight:700;line-height:1.35;animation:flut 6s ease-in-out infinite}
+.tag-flut small{display:block;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);font-weight:500}
+.tag-flut.t1{left:-34px;bottom:70px}
+.tag-flut.t2{right:-22px;top:46px;animation-delay:-3s}
+.tag-flut .v{color:var(--lime)}
+@keyframes flut{50%{transform:translateY(-10px)}}
+.foto-rodape{position:absolute;left:24px;right:24px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;color:#c9cede}
+.foto-rodape b{display:block;font-family:Unbounded;font-size:16px;color:var(--snow)}
+.rolar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:'JetBrains Mono';font-size:11px;letter-spacing:.24em;color:var(--fog);display:flex;flex-direction:column;align-items:center;gap:10px}
+.rolar:after{content:'';width:1px;height:38px;background:linear-gradient(var(--lime),transparent);animation:desce 2s infinite}
+@keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:960px){
+  .hero{padding-top:100px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .foto{justify-self:center;width:min(100%,380px)}
+  .tag-flut.t1{left:-8px}.tag-flut.t2{right:-8px}
+  .rolar{display:none}
+}
+
+/* números */
+.nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(13,15,23,.6)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.num{padding:34px 24px;border-left:1px solid var(--line)}
+.num:first-child{border-left:0;padding-left:0}
+.num b{font-family:Unbounded;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;display:block}
+.num:nth-child(odd) b{color:var(--lime)}
+.num>span{display:block;margin-top:10px;color:var(--fog);font-size:14px;line-height:1.4}
+@media (max-width:760px){
+  .nums .wrap{grid-template-columns:1fr 1fr}
+  .num{padding:26px 16px}
+  .num:nth-child(odd){border-left:0;padding-left:0}
+  .num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+
+/* seções */
+section.bloco{padding:clamp(80px,11vw,140px) 0}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(40px,6vw,64px)}
+.cab h2{font-family:Unbounded;font-weight:800;font-size:clamp(34px,5.6vw,72px);letter-spacing:-.045em;line-height:.95;margin-top:16px}
+.cab h2 em{font-style:normal;color:var(--lime)}
+.cab p{max-width:380px;color:var(--fog);font-size:16px}
+@media (max-width:760px){.cab{flex-direction:column;align-items:flex-start;gap:16px}}
+
+/* o que faço */
+.servicos{border-top:1px solid var(--line)}
+.serv{display:grid;grid-template-columns:90px 1fr 1.1fr 48px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .35s}
+.serv .n{font-family:'JetBrains Mono';color:var(--fog);font-size:14px}
+.serv h3{font-family:Unbounded;font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.1;transition:color .3s}
+.serv p{color:var(--fog);font-size:15.5px}
+.serv .seta{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:all .35s;font-size:18px}
+.serv:hover{padding-left:14px}
+.serv:hover h3{color:var(--lime)}
+.serv:hover .seta{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:rotate(-45deg)}
+.serv .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:7px;background:rgba(198,255,61,.09);color:#d9ff86}
+@media (max-width:760px){
+  .serv{grid-template-columns:1fr auto;gap:8px 16px}
+  .serv .n{grid-column:1/-1}
+  .serv p{grid-column:1/-1}
+  .serv .seta{grid-row:2;grid-column:2;width:40px;height:40px}
+}
+
+/* projetos */
+.projs{display:flex;flex-direction:column;gap:clamp(56px,8vw,100px)}
+.proj{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.proj:nth-child(even){grid-template-columns:1fr 1.35fr}
+.proj:nth-child(even) .tela{order:2}
+.tela{position:relative;border-radius:22px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--line2);overflow:hidden}
+.tela .barra{display:flex;gap:6px;padding:4px 6px 10px}
+.tela .barra i{width:10px;height:10px;border-radius:50%;background:#2a2f40}
+.tela .barra i:first-child{background:var(--red)}.tela .barra i:nth-child(2){background:#ffc44d}.tela .barra i:nth-child(3){background:var(--lime)}
+.tela .img{border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+.tela img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .tela img{transform:scale(1.04)}
+.info .idx{font-family:Unbounded;font-size:15px;font-weight:700;color:var(--ink);background:var(--lime);display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px}
+.info .cat{display:block;margin-top:22px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+.info h3{font-family:Unbounded;font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-top:10px}
+.info p{margin-top:16px;color:#b7bdcf;font-size:16.5px}
+.info ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.info li{display:flex;gap:12px;font-size:15px;color:var(--snow)}
+.info li:before{content:'';flex-shrink:0;width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--lime)}
+.info .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+@media (max-width:900px){
+  .proj,.proj:nth-child(even){grid-template-columns:1fr}
+  .proj:nth-child(even) .tela{order:0}
+}
+.aviso{margin-top:60px;text-align:center;color:var(--fog);font-size:13px}
+
+/* trajetória */
+.traj{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(40px,6vw,90px)}
+.traj .fixo{position:sticky;top:110px;align-self:start}
+.linha{position:relative;padding-left:34px}
+.linha:before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--lime),var(--violet) 60%,transparent)}
+.exp{position:relative;padding-bottom:44px}
+.exp:last-child{padding-bottom:0}
+.exp:before{content:'';position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--violet)}
+.exp.atual:before{border-color:var(--lime);background:var(--lime);box-shadow:0 0 0 6px rgba(198,255,61,.15)}
+.exp .per{font-family:'JetBrains Mono';font-size:13px;color:var(--fog)}
+.exp.atual .per{color:var(--lime)}
+.exp h3{font-family:Unbounded;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.03em;margin-top:6px;line-height:1.15}
+.exp .cg{font-weight:800;color:var(--violet);margin-top:4px}
+.exp.atual .cg{color:var(--lime)}
+.exp p{color:#b7bdcf;margin-top:10px;font-size:15.5px}
+.exp .sub{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--ink2);border:1px solid var(--line)}
+.exp .sub .cg{margin-top:0;color:var(--snow)}
+.exp .sub .per{font-size:12px}
+.exp .sub p{margin-top:6px;font-size:14.5px}
+@media (max-width:900px){.traj{grid-template-columns:1fr}.traj .fixo{position:static}}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.grupo{background:var(--ink);padding:28px 26px;transition:background .3s}
+.grupo:hover{background:var(--ink2)}
+.grupo h3{font-family:Unbounded;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.grupo:nth-child(odd) h3{color:var(--lime)}.grupo:nth-child(even) h3{color:var(--violet)}
+.grupo .itens{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.grupo .itens span{font-size:13.5px;padding:6px 12px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+
+/* formação */
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border-radius:20px;border:1px solid var(--line);background:var(--ink2);padding:28px 26px;display:flex;flex-direction:column;gap:6px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.card .t{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog)}
+.card h3{font-family:Unbounded;font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-top:10px}
+.card .esc{color:var(--fog);font-size:15px}
+.card.cert{background:linear-gradient(160deg,rgba(198,255,61,.08),var(--ink2) 60%);border-color:rgba(198,255,61,.25)}
+.card.cert .t{color:var(--lime)}
+.cursos{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:22px 26px;border-radius:20px;border:1px dashed var(--line2)}
+.cursos .t{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog);margin-right:6px}
+.cursos span.c{font-weight:700}
+.cursos span.c:not(:last-child):after{content:'·';margin-left:14px;color:var(--fog)}
+@media (max-width:900px){.form{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.stack{grid-template-columns:1fr}}
+
+/* contato */
+.contato{position:relative;border-radius:32px;background:var(--lime);color:var(--ink);padding:clamp(36px,6vw,80px);overflow:hidden}
+.contato:after{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:70px solid rgba(7,8,13,.06)}
+.contato .kick{color:var(--ink);opacity:.7}
+.contato h2{font-family:Unbounded;font-weight:900;font-size:clamp(38px,7vw,96px);letter-spacing:-.05em;line-height:.9;margin-top:18px;position:relative;z-index:1}
+.contato p.l{max-width:520px;margin-top:20px;font-size:17px;font-weight:600;position:relative;z-index:1}
+.contato .ctas{position:relative;z-index:1}
+.btn.ink{background:var(--ink);color:var(--snow)}
+.btn.ink:hover{background:#1a1d28}
+.btn.ink-out{border:1.5px solid var(--ink);color:var(--ink)}
+.dados{position:relative;z-index:1;margin-top:clamp(36px,5vw,56px);padding-top:28px;border-top:1.5px solid rgba(7,8,13,.16);display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dados small{display:block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.dados a,.dados span{display:block;margin-top:6px;font-weight:800;font-size:15px;word-break:break-word}
+.dados a:hover{text-decoration:underline}
+@media (max-width:860px){.dados{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.dados{grid-template-columns:1fr}}
+
+footer{padding:40px 0 50px;color:var(--fog);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="glow" id="glow"></div>
+
+<header id="topo">
+  <div class="wrap nav">
+    <a href="#inicio" class="marca"><i>LR</i>Luiz Ricardo</a>
+    <nav class="links" id="links">
+      <a href="#servicos">O que faço</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn lime sm" href="Curriculo-Luiz-Ricardo.pdf" download>Baixar currículo ↓</a>
+    <button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status rv"><b></b>Disponível · CLT ou PJ · Catanduva – SP</span>
+        <h1 class="nome rv d1"><span>Luiz</span><span class="r">Ricardo</span></h1>
+        <p class="papel rv d2">Analista e Desenvolvedor de <em>Tecnologia e IA</em><br><span class="rot" id="rot">Power BI</span></p>
+        <p class="lead rv d2">Transformo dados em decisão, automatizo processos e construo sistemas e agentes de IA que trabalham junto do time. Com vivência real no agronegócio, do campo ao painel de indicadores.</p>
+        <div class="ctas rv d3">
+          <a class="btn lime" href="#projetos">Ver projetos →</a>
+          <a class="btn out" href="https://wa.me/551799708869" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="foto rv d2">
+        <div class="moldura"><img src="assets/foto.jpg" alt="Foto de Luiz Ricardo" width="840" height="954"></div>
+        <span class="canto c1"></span><span class="canto c2"></span>
+        <div class="foto-rodape"><div><b>Luiz Ricardo</b>Catanduva – SP</div><span class="mono">24 anos</span></div>
+        <div class="tag-flut t1"><small>Certificações</small><span class="v">Microsoft Fabric</span> + Oracle Cloud</div>
+        <div class="tag-flut t2"><small>Pós-graduação</small>Agentes e IA</div>
+      </div>
+    </div>
+    <a href="#numeros" class="rolar">ROLE</a>
+  </section>
+
+  <!-- NÚMEROS -->
+  <div class="nums" id="numeros">
+    <div class="wrap">
+      <div class="num rv"><b><span data-conta="5">5</span>+</b><span>anos de experiência, do campo à tecnologia</span></div>
+      <div class="num rv d1"><b data-conta="2">2</b><span>pós-graduações: Engenharia de Software e Agentes e IA</span></div>
+      <div class="num rv d2"><b data-conta="2">2</b><span>certificações: Microsoft Fabric e Oracle Cloud</span></div>
+      <div class="num rv d3"><b data-conta="5">5</b><span>projetos autorais de dados, automação e IA</span></div>
+    </div>
+  </div>
+
+  <!-- O QUE FAÇO -->
+  <section class="bloco" id="servicos">
+    <div class="wrap">
+      <div class="cab">
+        <div><p class="kick rv">O que eu faço</p><h2 class="rv d1">Tecnologia que <em>resolve</em><br>problema de verdade.</h2></div>
+        <p class="rv d2">Quatro frentes que se completam: o dado vira painel, o painel vira automação, a automação vira sistema e a IA trabalha em cima de tudo.</p>
+      </div>
+      <div class="servicos">
+        <a href="#projetos" class="serv rv"><span class="n">01</span><h3>Business Intelligence e dados</h3><div><p>Dashboards que respondem a pergunta do gestor em segundos, com indicadores confiáveis e atualizados.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Microsoft Fabric</span><span class="chip">SQL</span></div></div><span class="seta">→</span></a>
+        <a href="#projetos" class="serv rv"><span class="n">02</span><h3>Automação de processos</h3><div><p>Tiro o trabalho repetitivo das pessoas: coleta de dados, relatórios e integrações que rodam sozinhos.</p><div class="chips"><span class="chip">Power Automate</span><span class="chip">Python</span><span class="chip">APIs REST</span></div></div><span class="seta">→</span></a>
+        <a href="#projetos" class="serv rv"><span class="n">03</span><h3>Desenvolvimento de sistemas</h3><div><p>Sistemas web sob medida para a operação, do levantamento de requisitos ao sistema no ar.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div></div><span class="seta">→</span></a>
+        <a href="#projetos" class="serv rv"><span class="n">04</span><h3>Agentes de IA</h3><div><p>Agentes que conversam, consultam dados e executam tarefas, orquestrados para trabalhar em equipe com segurança.</p><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Multiagente</span><span class="chip">WhatsApp</span></div></div><span class="seta">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="bloco" id="projetos" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab">
+        <div><p class="kick rv">Projetos</p><h2 class="rv d1">Coisas que<br><em>eu construí.</em></h2></div>
+        <p class="rv d2">Cinco projetos que juntam o que eu vivo na operação com o que eu desenvolvo: dados em tempo real, IA e sistemas.</p>
+      </div>
+
+      <div class="projs">
+        <article class="proj">
+          <div class="tela rv"><div class="barra"><i></i><i></i><i></i></div><div class="img"><img src="projetos/torre-cct/capa.jpg" alt="Tela da Torre de Controle CCT" loading="lazy" width="1600" height="1000"></div></div>
+          <div class="info rv d1">
+            <span class="idx">01</span><span class="cat">Dados · Microsoft Fabric</span>
+            <h3>Torre de Controle CCT</h3>
+            <p>Painel em tempo real de corte, carregamento e transporte da cana: frota em rota, fila na moenda e toneladas por hora.</p>
+            <ul><li>Alerta antes da usina parar por falta de matéria-prima</li><li>Mapa da operação com caminhões e frentes de corte</li><li>Sugestão de reforço entre frentes</li></ul>
+            <div class="chips"><span class="chip">Microsoft Fabric</span><span class="chip">Real-Time Intelligence</span><span class="chip">Power BI</span><span class="chip">KQL</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="tela rv"><div class="barra"><i></i><i></i><i></i></div><div class="img"><img src="projetos/orquestra-ia/capa.jpg" alt="Tela do Orquestra" loading="lazy" width="1600" height="1000"></div></div>
+          <div class="info rv d1">
+            <span class="idx">02</span><span class="cat">IA · Multiagente</span>
+            <h3>Orquestra: pergunte aos seus dados</h3>
+            <p>Vários agentes de IA trabalhando juntos. O gestor pergunta em português e recebe o número, o gráfico e a fonte.</p>
+            <ul><li>Planejador, Analista SQL, Revisor e Redator em sequência</li><li>Toda consulta é revisada antes de responder</li><li>Permissões e auditoria de cada pergunta</li></ul>
+            <div class="chips"><span class="chip">Orquestração de agentes</span><span class="chip">LLMs</span><span class="chip">Text-to-SQL</span><span class="chip">Python</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="tela rv"><div class="barra"><i></i><i></i><i></i></div><div class="img"><img src="projetos/frota-preditiva/capa.jpg" alt="Tela da Frota Preditiva" loading="lazy" width="1600" height="1000"></div></div>
+          <div class="info rv d1">
+            <span class="idx">03</span><span class="cat">IA · Manutenção</span>
+            <h3>Frota Preditiva</h3>
+            <p>Lê a telemetria de tratores e caminhões e prevê falhas antes da quebra.</p>
+            <ul><li>Nota de saúde para cada máquina</li><li>Abre a ordem de serviço sozinho</li><li>Avisa o mecânico no WhatsApp</li></ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Machine Learning</span><span class="chip">Node.js</span><span class="chip">WhatsApp API</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="tela rv"><div class="barra"><i></i><i></i><i></i></div><div class="img"><img src="projetos/rota-certa/capa.jpg" alt="Tela do RotaCerta" loading="lazy" width="1600" height="1000"></div></div>
+          <div class="info rv d1">
+            <span class="idx">04</span><span class="cat">Sistema · Logística</span>
+            <h3>RotaCerta</h3>
+            <p>Planejador de rotas e janelas de entrega que distribui as cargas entre os veículos.</p>
+            <ul><li>Trajeto de cada veículo desenhado no mapa</li><li>Custo por quilômetro de cada viagem</li><li>Rotas enviadas direto para os motoristas</li></ul>
+            <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="tela rv"><div class="barra"><i></i><i></i><i></i></div><div class="img"><img src="projetos/helpdesk-ia/capa.jpg" alt="Tela do Helpdesk IA" loading="lazy" width="1600" height="1000"></div></div>
+          <div class="info rv d1">
+            <span class="idx">05</span><span class="cat">Sistema · IA · Oracle Cloud</span>
+            <h3>Helpdesk IA</h3>
+            <p>Central de chamados que classifica e prioriza cada pedido com IA.</p>
+            <ul><li>Solução sugerida a partir da base de conhecimento (RAG)</li><li>Controle de SLA e indicadores da equipe</li><li>Hospedada na Oracle Cloud Infrastructure</li></ul>
+            <div class="chips"><span class="chip">Next.js</span><span class="chip">RAG</span><span class="chip">Oracle Cloud (OCI)</span><span class="chip">PostgreSQL</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="aviso">As telas usam dados fictícios de demonstração.</p>
+    </div>
+  </section>
+
+  <!-- TRAJETÓRIA -->
+  <section class="bloco" id="trajetoria" style="padding-top:0">
+    <div class="wrap traj">
+      <div class="fixo">
+        <p class="kick rv">Trajetória</p>
+        <div class="cab" style="margin-bottom:0"><h2 class="rv d1">Da operação<br>à <em>tecnologia.</em></h2></div>
+        <p class="rv d2" style="color:var(--fog);margin-top:22px;max-width:380px">Conheço a operação por dentro. Por isso o que eu construo resolve o problema de quem está no campo, no pátio e no escritório.</p>
+        <a class="btn out rv d3" style="margin-top:28px" href="Curriculo-Luiz-Ricardo.pdf" download>Currículo completo (PDF) ↓</a>
+      </div>
+      <div class="linha">
+        <div class="exp atual rv">
+          <span class="per">09/2023 – atual</span>
+          <h3>Colombo Agroindústria S.A.</h3>
+          <p class="cg">Analista de Logística Inteligente · 04/2026 – atual</p>
+          <p>Dashboards e relatórios em Power BI com os indicadores da logística agroindustrial, automações de processos e coleta de dados (Solinftec, planilhas e sistemas internos) e desenvolvimento de sistemas de apoio à operação.</p>
+          <div class="sub"><p class="cg">Tratorista Agrícola (Tratos) <span class="per">· 09/2023 – 06/2025</span></p><p>Operação de máquinas de alta potência com tecnologia embarcada e agricultura de precisão.</p></div>
+        </div>
+        <div class="exp rv">
+          <span class="per">11/2024 – 06/2026</span>
+          <h3>Vettai Agência</h3>
+          <p class="cg">Analista de Sistemas</p>
+          <p>Painéis de BI e planilhas automatizadas, administração e monitoramento de sistemas com integridade dos dados, suporte aos usuários e melhorias em processos e infraestrutura de TI.</p>
+        </div>
+        <div class="exp rv">
+          <span class="per">06/2025 – 06/2026</span>
+          <h3>VSELG</h3>
+          <p class="cg">Suporte Técnico Remoto</p>
+          <p>Atendimento a clientes de provedores de internet, diagnóstico de falhas de conexão, configuração de roteadores e suporte em redes, hardware e software.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="bloco" id="stack" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab">
+        <div><p class="kick rv">Stack & skills</p><h2 class="rv d1">Ferramentas do<br><em>dia a dia.</em></h2></div>
+      </div>
+      <div class="stack rv">
+        <div class="grupo"><h3>Dados & BI</h3><div class="itens"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Microsoft Fabric</span><span>SQL</span><span>Python</span><span>Excel avançado</span><span>ETL</span></div></div>
+        <div class="grupo"><h3>Desenvolvimento</h3><div class="itens"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>HTML e CSS</span><span>Git e GitHub</span></div></div>
+        <div class="grupo"><h3>IA & Automação</h3><div class="itens"><span>Agentes de IA</span><span>Orquestração multiagente</span><span>LLMs</span><span>RAG</span><span>Power Automate</span><span>APIs REST</span></div></div>
+        <div class="grupo"><h3>Banco & Nuvem</h3><div class="itens"><span>PostgreSQL</span><span>SQL Server</span><span>Oracle Database</span><span>Oracle Cloud (OCI)</span><span>Azure</span><span>Supabase</span></div></div>
+        <div class="grupo"><h3>Negócio</h3><div class="itens"><span>Solinftec</span><span>Agricultura de precisão</span><span>Power Apps</span><span>Scrum e Kanban</span><span>Levantamento de requisitos</span></div></div>
+        <div class="grupo"><h3>Infra & Suporte</h3><div class="itens"><span>Redes TCP/IP</span><span>Roteadores</span><span>Hardware</span><span>Microsoft 365</span><span>SharePoint</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section class="bloco" id="formacao" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab">
+        <div><p class="kick rv">Formação</p><h2 class="rv d1">Estudo <em>contínuo.</em></h2></div>
+      </div>
+      <div class="form">
+        <div class="card rv"><span class="t">Pós-graduação</span><h3>Orquestração de Agentes e IA</h3><span class="esc">Uninter</span></div>
+        <div class="card rv d1"><span class="t">Pós-graduação</span><h3>Engenharia de Software</h3><span class="esc">Uninter</span></div>
+        <div class="card rv d2"><span class="t">Graduação</span><h3>Análise e Desenvolvimento de Sistemas</h3><span class="esc">UNIP</span></div>
+        <div class="card cert rv"><span class="t">Certificação · Microsoft</span><h3>Microsoft Fabric · Engenharia de Analytics com Power BI</h3></div>
+        <div class="card cert rv d1"><span class="t">Certificação · Oracle</span><h3>Oracle Cloud Infrastructure · Infraestrutura em nuvem</h3></div>
+        <div class="card rv d2" style="justify-content:center"><span class="t">Também</span><h3 style="font-size:17px">CNH categoria D e disponibilidade para mudança</h3></div>
+      </div>
+      <div class="cursos rv"><span class="t">Cursos</span><span class="c">B7Web Completo · desenvolvimento de sistemas</span><span class="c">Code N3 · Agentes de IA</span><span class="c">JavaScript completo · Alura</span></div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="bloco" id="contato" style="padding-top:0">
+    <div class="wrap">
+      <div class="contato rv">
+        <p class="kick">Contato</p>
+        <h2>Vamos trabalhar<br>juntos?</h2>
+        <p class="l">Aberto a CLT e PJ, remoto, híbrido ou presencial. Disponível para mudança.</p>
+        <div class="ctas">
+          <a class="btn ink" href="https://wa.me/551799708869" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+          <a class="btn ink-out" href="mailto:luizricardocarvalho2@hotmail.com">Mandar e-mail</a>
+          <a class="btn ink-out" href="Curriculo-Luiz-Ricardo.pdf" download>Baixar currículo</a>
+        </div>
+        <div class="dados">
+          <div><small>Telefone</small><a href="tel:+551799708869">(17) 9970-8869</a></div>
+          <div><small>E-mail</small><a href="mailto:luizricardocarvalho2@hotmail.com">luizricardocarvalho2@hotmail.com</a></div>
+          <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/luiz-ricardo-carvalho-143324122" target="_blank" rel="noopener">luiz-ricardo-carvalho</a></div>
+          <div><small>Local</small><span>Catanduva – SP</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="ano">2026</span> Luiz Ricardo Carvalho</span><span class="mono">lrinnovation.com.br</span></div>
+</footer>
+
+<script>
+// cabeçalho sólido ao rolar
+const topo = document.getElementById('topo');
+const solido = () => topo.classList.toggle('sol', scrollY > 30);
+addEventListener('scroll', solido, { passive: true }); solido();
+
+// menu do celular
+const menu = document.getElementById('menu');
+menu.addEventListener('click', () => {
+  const aberto = topo.classList.toggle('aberto');
+  menu.setAttribute('aria-expanded', aberto);
+  menu.textContent = aberto ? '✕' : '☰';
+});
+document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => {
+  topo.classList.remove('aberto'); menu.textContent = '☰'; menu.setAttribute('aria-expanded', false);
+}));
+
+// luz que segue o mouse
+const glow = document.getElementById('glow');
+addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
+
+// revelar ao rolar + contadores
+const contar = el => {
+  const fim = +el.dataset.conta; let i = 0; el.textContent = 0;
+  const passo = () => { i++; el.textContent = Math.min(i, fim); if (i < fim) setTimeout(passo, 900 / fim); };
+  passo();
+};
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll("[data-conta]").forEach(contar);
+  io.unobserve(e.target);
+}), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// palavra que se escreve sozinha no topo
+const palavras = ['Power BI', 'Microsoft Fabric', 'Automação', 'Sistemas', 'Agentes de IA'];
+const rot = document.getElementById('rot');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let p = 0, c = palavras[0].length, apagando = true;
+  const tick = () => {
+    const w = palavras[p];
+    if (apagando) { c--; if (c === 0) { apagando = false; p = (p + 1) % palavras.length; } }
+    else { c++; if (c === palavras[p].length) { apagando = true; rot.textContent = palavras[p]; return setTimeout(tick, 1800); } }
+    rot.textContent = palavras[apagando ? p : p].slice(0, c) || ' ';
+    setTimeout(tick, apagando ? 45 : 85);
+  };
+  setTimeout(tick, 2200);
+}
+document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
