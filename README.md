@@ -2,7 +2,7 @@
 
 **Analista e Desenvolvedor de Tecnologia e IA** · Catanduva – SP · [lrinnovation.com.br](https://lrinnovation.com.br) · [LinkedIn](https://www.linkedin.com/in/luiz-ricardo-carvalho-143324122)
 
-📄 **[Baixar currículo em PDF](Curriculo-Luiz-Ricardo.pdf)**
+🌐 **[Ver o site](https://luizrenatodc.github.io/luiz-ricardo-portfolio/)** · 📄 **[Baixar currículo em PDF](Curriculo-Luiz-Ricardo.pdf)**
 
 Business Intelligence com Power BI e Microsoft Fabric, automação de processos, desenvolvimento de sistemas e agentes de IA, com vivência real na operação do agronegócio.
 
